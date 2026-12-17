@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тёплый угол — уютная кофейня</title>
+  <style>
+    :root {
+      --coffee: #593b2b;
+      --cream: #fff8ef;
+      --caramel: #c58b58;
+      --ink: #2e241f;
+      --muted: #76675e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(255,248,239,.96);
+      border-bottom: 1px solid #eadbca;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--coffee); }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--ink); text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: var(--caramel); }
+    .hero {
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 80px 24px;
+      color: white;
+      background:
+        linear-gradient(rgba(35,24,18,.58), rgba(35,24,18,.62)),
+        radial-gradient(ellipse at 70% 20%, #bd8a5d 0%, transparent 35%),
+        linear-gradient(135deg, #76513b, #2d211b);
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      color: #f1d2b2;
+      font-weight: bold;
+    }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; margin: 18px 0; }
+    .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 30px; color: #f8eee5; }
+    .button {
+      display: inline-block;
+      background: var(--caramel);
+      color: white;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: bold;
+      border: 0;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #ad7444; }
+    section { padding: 76px 24px; }
+    .container { max-width: 1100px; margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading span { color: var(--caramel); text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: bold; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 8px 0 12px; color: var(--coffee); }
+    .section-heading p { color: var(--muted); max-width: 620px; margin: auto; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+    .photo {
+      min-height: 330px;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 50% 55%, #e8c69f 0 13%, transparent 14%),
+        radial-gradient(ellipse at 50% 52%, #6c432b 0 22%, transparent 23%),
+        linear-gradient(145deg, #d6b18b, #704b37);
+      box-shadow: 0 18px 40px rgba(70,43,27,.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .photo::after {
+      content: "☕";
+      position: absolute;
+      font-size: 7rem;
+      right: 12%;
+      bottom: 4%;
+      filter: drop-shadow(0 10px 8px rgba(0,0,0,.2));
+    }
+    .about-text p { color: var(--muted); }
+    .menu { background: #f3e8da; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: #fffaf4;
+      padding: 26px;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(70,43,27,.06);
+    }
+    .card .emoji { font-size: 2rem; }
+    .card h3 { margin: 12px 0 6px; color: var(--coffee); }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+    .price { color: #a56d3e; font-weight: 800; }
+    .feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+    .feature { padding: 20px; }
+    .feature strong { display: block; color: var(--coffee); font-size: 1.1rem; margin: 8px 0; }
+    .feature span { font-size: 1.8rem; }
+    .contact { background: var(--coffee); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-heading p { color: #e4d4c7; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .contact-card { background: rgba(255,255,255,.08); padding: 26px; border-radius: 18px; }
+    .contact-card p { margin: 8px 0; color: #f0e5dc; }
+    .contact .button { background: #d29a67; margin-top: 12px; }
+    footer { padding: 22px; text-align: center; color: #cbb8a8; background: #34231a; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .nav { flex-direction: column; }
+      nav { justify-content: center; gap: 14px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .cards, .feature-row { grid-template-columns: 1fr; }
+      section { padding: 58px 20px; }
+      .hero { min-height: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">☕ ТЁПЛЫЙ УГОЛ</div>
+      <nav aria-label="Главное меню">
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#advantages">Почему мы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Кофейня · уют · вкус</div>
+        <h1>Место, где хочется остаться</h1>
+        <p>Ароматный кофе, свежая выпечка и спокойная атмосфера для хорошего начала дня.</p>
+        <a class="button" href="#menu">Посмотреть меню</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="photo" role="img" aria-label="Иллюстрация чашки кофе"></div>
+        <div class="about-text">
+          <div class="eyebrow">Наша история</div>
+          <h2>Немного тепла в каждом дне</h2>
+          <p>«Тёплый угол» — небольшая уютная кофейня для тех, кто ценит хороший кофе и приятные встречи. Мы готовим напитки из качественных зёрен, каждый день предлагаем свежую выпечку и стараемся, чтобы каждый гость чувствовал себя как дома.</p>
+          <p>Загляните к нам по дороге на работу, во время прогулки или просто тогда, когда захочется сделать паузу.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <span>Попробуйте</span>
+          <h2>Наше меню</h2>
+          <p>Несколько любимых позиций, с которых можно начать знакомство с нашей кофейней.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="emoji">☕</div>
+            <h3>Капучино</h3>
+            <p>Эспрессо с нежной молочной пеной.</p>
+            <div class="price">от 180 ₽</div>
+          </article>
+          <article class="card">
+            <div class="emoji">🥐</div>
+            <h3>Свежий круассан</h3>
+            <p>Хрустящая выпечка с мягкой серединой.</p>
+            <div class="price">от 150 ₽</div>
+          </article>
+          <article class="card">
+            <div class="emoji">🍰</div>
+            <h3>Чизкейк</h3>
+            <p>Нежный десерт к любимому напитку.</p>
+            <div class="price">от 220 ₽</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages">
+      <div class="container">
+        <div class="section-heading">
+          <span>Наш подход</span>
+          <h2>Почему гости выбирают нас</h2>
+        </div>
+        <div class="feature-row">
+          <div class="feature"><span>🌿</span><strong>Качественные продукты</strong><div>Внимательно выбираем кофе и ингредиенты.</div></div>
+          <div class="feature"><span>🪴</span><strong>Уютная атмосфера</strong><div>Место, где можно отдохнуть и пообщаться.</div></div>
+          <div class="feature"><span>😊</span><strong>Забота о гостях</strong><div>Доброжелательный сервис каждый день.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="container">
+        <div class="section-heading">
+          <span>Будем рады видеть вас</span>
+          <h2>Заходите на чашечку кофе</h2>
+          <p>Ниже указаны демонстрационные контактные данные — их можно заменить на настоящие.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Контакты</h3>
+            <p>📍 Адрес: ваш город, ваша улица, 10</p>
+            <p>🕘 Ежедневно: 08:00–21:00</p>
+            <p>📞 Телефон: +7 (900) 000-00-00</p>
+          </div>
+          <div class="contact-card">
+            <h3>До встречи!</h3>
+            <p>Приходите за любимым напитком или знакомьтесь с нашим меню прямо на сайте.</p>
+            <a class="button" href="tel:+79000000000">Позвонить нам</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 «Тёплый угол». Учебный проект — сайт кофейни.</footer>
+</body>
+</html>
