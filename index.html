@@ -1,245 +1,100 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тёплый угол — уютная кофейня</title>
-  <style>
-    :root {
-      --coffee: #593b2b;
-      --cream: #fff8ef;
-      --caramel: #c58b58;
-      --ink: #2e241f;
-      --muted: #76675e;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--cream);
-      line-height: 1.6;
-    }
-    header {
-      background: rgba(255,248,239,.96);
-      border-bottom: 1px solid #eadbca;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .nav {
-      max-width: 1100px;
-      margin: auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .logo { font-weight: 800; font-size: 1.25rem; color: var(--coffee); }
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    nav a { color: var(--ink); text-decoration: none; font-size: .95rem; }
-    nav a:hover { color: var(--caramel); }
-    .hero {
-      min-height: 560px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 80px 24px;
-      color: white;
-      background:
-        linear-gradient(rgba(35,24,18,.58), rgba(35,24,18,.62)),
-        radial-gradient(ellipse at 70% 20%, #bd8a5d 0%, transparent 35%),
-        linear-gradient(135deg, #76513b, #2d211b);
-    }
-    .hero-content { max-width: 760px; }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: .18em;
-      font-size: .78rem;
-      color: #f1d2b2;
-      font-weight: bold;
-    }
-    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; margin: 18px 0; }
-    .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 30px; color: #f8eee5; }
-    .button {
-      display: inline-block;
-      background: var(--caramel);
-      color: white;
-      text-decoration: none;
-      padding: 13px 24px;
-      border-radius: 999px;
-      font-weight: bold;
-      border: 0;
-      cursor: pointer;
-      transition: transform .2s, background .2s;
-    }
-    .button:hover { transform: translateY(-2px); background: #ad7444; }
-    section { padding: 76px 24px; }
-    .container { max-width: 1100px; margin: auto; }
-    .section-heading { text-align: center; margin-bottom: 38px; }
-    .section-heading span { color: var(--caramel); text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: bold; }
-    h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 8px 0 12px; color: var(--coffee); }
-    .section-heading p { color: var(--muted); max-width: 620px; margin: auto; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
-    .photo {
-      min-height: 330px;
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 50% 55%, #e8c69f 0 13%, transparent 14%),
-        radial-gradient(ellipse at 50% 52%, #6c432b 0 22%, transparent 23%),
-        linear-gradient(145deg, #d6b18b, #704b37);
-      box-shadow: 0 18px 40px rgba(70,43,27,.16);
-      position: relative;
-      overflow: hidden;
-    }
-    .photo::after {
-      content: "☕";
-      position: absolute;
-      font-size: 7rem;
-      right: 12%;
-      bottom: 4%;
-      filter: drop-shadow(0 10px 8px rgba(0,0,0,.2));
-    }
-    .about-text p { color: var(--muted); }
-    .menu { background: #f3e8da; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      background: #fffaf4;
-      padding: 26px;
-      border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(70,43,27,.06);
-    }
-    .card .emoji { font-size: 2rem; }
-    .card h3 { margin: 12px 0 6px; color: var(--coffee); }
-    .card p { color: var(--muted); margin: 0 0 14px; }
-    .price { color: #a56d3e; font-weight: 800; }
-    .feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
-    .feature { padding: 20px; }
-    .feature strong { display: block; color: var(--coffee); font-size: 1.1rem; margin: 8px 0; }
-    .feature span { font-size: 1.8rem; }
-    .contact { background: var(--coffee); color: white; }
-    .contact h2 { color: white; }
-    .contact .section-heading p { color: #e4d4c7; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-    .contact-card { background: rgba(255,255,255,.08); padding: 26px; border-radius: 18px; }
-    .contact-card p { margin: 8px 0; color: #f0e5dc; }
-    .contact .button { background: #d29a67; margin-top: 12px; }
-    footer { padding: 22px; text-align: center; color: #cbb8a8; background: #34231a; font-size: .9rem; }
-    @media (max-width: 700px) {
-      .nav { flex-direction: column; }
-      nav { justify-content: center; gap: 14px; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .cards, .feature-row { grid-template-columns: 1fr; }
-      section { padding: 58px 20px; }
-      .hero { min-height: 480px; }
-    }
-  </style>
-</head>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSNOVA — создание сайтов для бизнеса</title>
+<meta name="description" content="Лендинги, сайты-визитки и каталоги для бизнеса. Посмотрите работу OSNOVA, оцените бюджет и обсудите свой проект с Эмилем в Telegram или WhatsApp.">
+<meta name="theme-color" content="#0b0b0c"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="OSNOVA — сайты для бизнеса"><meta property="og:description" content="Посмотрите портфолио и узнайте примерную стоимость проекта."><meta property="og:image" content="cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="sign.webp">
+<style>
+@font-face{font-family:Man;src:url(400.ttf)}@font-face{font-family:Man;src:url(700.ttf);font-weight:700}
+*{box-sizing:border-box}html{--bg:#0b0b0c;--gold:#edc681;--line:#ffffff24;--dim:#b3b3b6;scroll-behavior:smooth;scroll-padding-top:18px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:#f7f5ef;font:16px/1.6 Man,Arial,sans-serif}
+a,button{cursor:pointer;text-decoration:none;color:inherit;transition:.24s}button,input,textarea,select{font:inherit;color:inherit}button{padding:0;background:none;border:0}a:hover,button:hover,summary:hover{color:var(--gold)}:focus-visible{outline:3px solid #ecb651;outline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.043em;font-weight:400;text-wrap:balance}h1{font-size:clamp(48px,5.08vw,89px);line-height:1.09;letter-spacing:-.054em}h2{font-size:clamp(36px,4.2vw,72px);margin-bottom:34px}h3{font-size:clamp(24px,2.1vw,36px)}p{color:var(--dim);max-width:57ch}p+p{margin-top:16px}
+.wrap{width:min(88%,1520px);margin:auto}.row,.links,.btn,.brand,.label,.inline{display:flex;align-items:center;gap:20px}.row{justify-content:space-between}.links{gap:clamp(20px,2.65vw,54px);font-size:14px}.brand{gap:11px;font-size:24px;letter-spacing:.065em;font-weight:700}.brand img{width:37px;border-radius:50%}header{height:94px;position:relative;z-index:4;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;justify-content:center;min-height:57px;background:var(--gold);color:#111;padding:0 27px;font-size:15px;gap:26px;font-weight:700;border-radius:40px;border:1px solid transparent;white-space:nowrap}.btn:hover{background:#ffdfa9;color:#111;transform:translateY(-2px)}.outline{background:transparent;color:inherit;border-color:#ffffff50;font-weight:400}.outline:hover{background:#ffffff10;color:var(--gold);border-color:var(--gold)}
+header .btn{min-height:45px;padding:0 22px;gap:18px;font-size:14px}.icon{width:20px;height:20px;flex-shrink:0;vertical-align:middle}.up{transform:rotate(-45deg)}.down{transform:rotate(90deg)}
+#menuBtn{display:none}.mast{display:flex;flex-direction:column;min-height:min(100svh,1100px);overflow:hidden;background:radial-gradient(ellipse at 75% 48%,#231e1760,transparent 46%)}
+.hero{position:relative;display:flex;align-items:center;flex:1;padding:clamp(72px,8vh,118px) 0;min-height:min(51vw,855px)}
+.art{position:absolute;width:49%;right:-2.7%;pointer-events:none;mix-blend-mode:screen;clip-path:inset(0 round 20%);animation:float 9s ease-in-out infinite}
+.art img{width:100%;display:block;transform:scale(.94);filter:contrast(1.09)}.copy{position:relative;width:55%;animation:enter .8s both}
+.label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;gap:13px;color:var(--gold);margin-bottom:25px}.label:before{content:'';width:30px;height:1px;background:currentColor}.hero .label:before{height:7px;width:7px;border-radius:50%;box-shadow:0 0 15px #eebe73aa}
+em{font-style:normal;color:var(--gold)}.copy p{font-size:clamp(17px,1.3vw,22px);max-width:28em;margin:28px 0 38px;line-height:1.55}.inline{flex-wrap:wrap;gap:14px}.rail{border-top:1px solid var(--line);min-height:86px;font-size:14px;color:#c4c2bd}.rail a{display:inline-flex;align-items:center;gap:10px}.rail svg{color:var(--gold);width:17px}.rail .links{gap:27px}
+section{padding:clamp(74px,8vw,146px) 0;border-top:1px solid var(--line)}.ink{background:#131314}.split{display:grid;grid-template-columns:1fr 1.24fr;gap:6vw;align-items:start}.split>*{min-width:0}.big{font-size:clamp(21px,2vw,34px);line-height:1.45;letter-spacing:-.025em;color:#eeeae2}.intro p+p{margin-top:26px}.lead{align-items:flex-start;margin-bottom:32px}.lead p{width:40%}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{list-style:none;display:flex;align-items:center;gap:24px;cursor:pointer;font-size:clamp(17px,1.4vw,25px);line-height:1.35;padding:23px 0;letter-spacing:-.02em}summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--gold);margin-left:auto;font-size:26px;font-weight:400}details[open] summary:after{content:'−'}details p{padding:0 0 26px;animation:enter .3s}
+.rates summary{display:grid;grid-template-columns:52px 1fr auto 26px;font-size:clamp(21px,2vw,34px);padding:29px 0}.rates summary span{font-size:clamp(16px,1.4vw,24px);color:var(--gold)}.rates p,.rates details button{margin-left:76px}.rates details button{margin-bottom:26px}.num{font-size:13px;color:#b29c75;letter-spacing:.05em}.textlink{display:inline-flex;align-items:center;gap:12px;color:var(--gold);border-bottom:1px solid #edc68180;padding-bottom:5px}.textlink:hover{color:white}
+.case{background:linear-gradient(130deg,#39352e,#1c1b19);padding:5% 10%;border-radius:18px;position:relative;overflow:hidden}.case img{display:block;box-shadow:0 22px 54px #0007;border:6px solid #161616;transition:.6s}.case:hover img{transform:translateY(-5px)}.desktop{width:90%;border-radius:12px}.phone{position:absolute;width:18%;right:9%;bottom:7%;border-radius:2vw}.project .split{padding-top:40px}.project h3{font-size:clamp(34px,3vw,56px);margin-bottom:14px}.project .textlink{margin-top:24px}.project+.project{margin-top:80px}
+.calculator{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw}.calculator>*{min-width:0}.panel{padding:clamp(24px,3.8vw,65px);background:#1b1b1d;border:1px solid #ffffff17;border-radius:16px;align-self:start}.panel p,small{font-size:14px;color:var(--dim)}.panel .btn{margin-top:26px}output{font-size:clamp(29px,3.3vw,58px);letter-spacing:-.04em;line-height:1.2;display:block;margin-bottom:20px}#items{margin:0 0 24px;padding:0;list-style:none}#items li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+label,legend{font-size:14px;color:#d4d2cc;display:block}input,select,textarea{width:100%;padding:14px 13px;border:1px solid #ffffff38;background:#171719;border-radius:8px;display:block;font-size:16px;color:#faf8f3;margin:7px 0 20px;min-width:0}textarea{resize:vertical}fieldset{margin:0 0 12px;padding:0;border:none;min-width:0}legend{margin-bottom:10px}.checks,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.checks label{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}.checks input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--gold)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw;counter-reset:n}.steps div{padding:25px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:10px 22px;counter-increment:n}.steps div:before{content:'0' counter(n);color:var(--gold);font-size:14px;padding-top:5px}.steps p{grid-column:2}.steps h3{font-size:clamp(20px,1.7vw,28px)}
+#contacts h2{font-size:clamp(42px,6.6vw,112px)}#contacts .inline{margin:34px 0}.bottom{border-top:1px solid var(--line);padding:36px 0;flex-wrap:wrap}
+dialog{background:#151516;color:inherit;border:1px solid #555;width:min(670px,96vw);max-height:92svh;padding:clamp(20px,3vw,44px);border-radius:16px}dialog::backdrop{background:#000c}html:has(dialog[open]){overflow:hidden}dialog .label{margin:0}dialog h3{margin:16px 0 22px}dialog input,dialog textarea{background:#0d0d0e}#x{font-size:28px;width:44px;height:44px}progress{width:100%;accent-color:var(--gold);height:6px}dialog .row{flex-wrap:wrap;gap:10px}dialog .btn{padding:0 18px;font-size:14px;min-height:48px;gap:10px}#notice{font-size:14px;margin:12px 0}#result{font-size:14px;white-space:pre-wrap}[hidden]{display:none!important}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}.seen{animation:enter .6s both}
+@media(max-width:1100px){header .links{gap:17px;font-size:13px}.wrap{width:90%}.copy p{width:80%}.art{width:46%}.hero .btn{padding:0 19px;gap:14px}.hero{min-height:570px}.checks{grid-template-columns:1fr}}
+@media(max-width:940px){header{height:77px}header .btn{margin-left:auto}.hero .btn{font-size:13px}#menuBtn{display:block;width:44px;height:44px;font-size:25px}header nav.links{display:none;position:absolute;top:100%;right:0;background:#19191b;flex-direction:column;padding:24px 40px;gap:22px;font-size:16px;border:1px solid var(--line);border-radius:12px}header nav.open{display:flex}.calculator{gap:3vw}.pair{display:block}.split{gap:4vw}.art{width:43%}.copy p{max-width:390px}h1{font-size:5.25vw}.hero .btn{font-size:14px;padding:0 15px}.panel .btn{gap:9px;padding:0 16px}.hero{min-height:540px}}
+@media(max-width:760px){.wrap{width:89%}header .btn{display:none}.brand{font-size:20px}.brand img{width:32px}.mast{min-height:0}.hero{flex-direction:column;align-items:stretch;min-height:auto;padding:49px 0 0}.copy{order:-1;width:100%}.copy p{width:100%;font-size:16px;margin:21px 0 26px;max-width:480px}.label{margin-bottom:18px;font-size:10px}h1{font-size:clamp(28px,9vw,59px)}.art{position:static;width:min(83%,360px);margin:31px auto 23px}.hero .inline{gap:10px}.hero .btn{min-height:50px;gap:8px;font-size:13px;padding:0 14px}.hero .icon{width:16px}.rail{min-height:66px;font-size:12px}.rail .links{gap:14px;font-size:12px}.rail a{gap:4px}.lead{display:block}.lead p{width:100%}.split,.steps,.calculator{grid-template-columns:1fr;gap:0}.calculator{gap:28px}.rates summary{grid-template-columns:23px 1fr 20px;gap:6px 12px;padding:18px 0}.rates summary span{grid-row:2;grid-column:2}.rates summary:after{grid-column:3;grid-row:1/3}.rates p,.rates details button{margin-left:35px}.case{padding:8% 5%}.case img{border-width:3px}.phone{width:23%;right:4%}.project .split{padding-top:25px}.project .split>div{margin-bottom:22px}.bottom .links{flex-wrap:wrap;gap:18px}.bottom small{width:100%}#contacts .btn{font-size:14px;padding:0 18px;gap:16px}.steps div{gap:10px 15px}summary{gap:13px}.panel .label{letter-spacing:.09em}}
+@media(max-width:395px){.hero .btn{font-size:12px;padding:0 11px}.hero .outline svg,.rail .links svg{display:none}.hero .inline{gap:6px}.hero .btn{flex:1;padding:0 6px}.hero .btn svg{display:none}.rail .links{gap:10px}.btn{white-space:normal}.panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:761px) and (max-width:900px){.hero .btn{font-size:13px;padding:0 13px}.hero .inline{gap:8px}.hero .btn svg{display:none}.panel{padding:21px}}@media(max-width:530px){.hero .btn{flex:1;padding:0 6px}.rail .links svg{display:none}}@media(max-width:360px){.rail .links{gap:8px}.rail,.rail .links{font-size:11px}.rail{gap:8px}dialog .checks{display:block}}.rates summary strong{font-weight:400}.rates summary:hover strong{color:var(--gold)}.copy{z-index:1}.art{top:50%;translate:0 -50%}@media(max-width:760px){.art{translate:none}}@media(min-width:761px){.hero .inline{flex-wrap:nowrap}.hero .btn{white-space:nowrap}} 
+.hint{margin:-10px 0 36px}.dismiss{height:44px;width:44px;font-size:28px}.brand img{width:41px}.copy p{max-width:min(100%,27em)}
+#talk{max-width:530px}#talk p{margin-bottom:20px}#talk .inline a{flex:1}#talk .fine,#privacy{font-size:13px;margin:17px 0;color:#c3bdb5}
+#viewer{width:fit-content;max-width:96vw;padding:12px 18px 20px}#shot{max-height:76svh;width:auto;max-width:100%;margin:auto}
+.zoom{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin-top:12px}.zoom button{font-size:14px;min-height:44px;color:var(--gold)}.zoom button:hover{text-decoration:underline}
+dialog::backdrop{backdrop-filter:blur(8px)}.checks label:has(input:checked){color:var(--gold)}
+.panel{position:sticky;top:20px}.rates summary strong{overflow-wrap:anywhere}
+@media(min-width:761px){.hero .art{right:-2%;width:48%}.hero .copy{width:56%}.copy p{max-width:90%;width:26em}}
+@media(max-width:760px){.hero{padding-top:38px}.hero .art{width:min(69%,300px);margin:26px auto}.brand img{width:34px}.panel{position:static}.calculator .checks{grid-template-columns:repeat(2,minmax(0,1fr))}.checks label{min-height:48px;line-height:1.3}.hero .label{margin-bottom:17px}.hero .copy p{max-width:480px}.zoom{gap:4px 16px}.zoom button{font-size:13px}.rail{gap:8px}.btn{min-height:48px}.panel .inline{gap:20px}.panel .textlink{min-height:44px}}
+@media(max-width:400px){.calculator .checks{grid-template-columns:1fr}.hero .btn{font-size:12px;gap:5px}.hero .btn svg{display:none}.zoom{gap:3px 12px}.zoom button{font-size:12px}.rail .links{gap:9px}.rail,.rail .links{font-size:11px}h2{font-size:32px}.panel .btn{width:100%}}
+@media(max-width:359px){.hero .inline{display:grid}.rail .icon{display:none}.rail{flex-wrap:wrap}.hero .btn{font-size:14px}.zoom{display:grid}.rates summary strong{font-size:18px}}
+</style></head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="logo">☕ ТЁПЛЫЙ УГОЛ</div>
-      <nav aria-label="Главное меню">
-        <a href="#about">О нас</a>
-        <a href="#menu">Меню</a>
-        <a href="#advantages">Почему мы</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">Кофейня · уют · вкус</div>
-        <h1>Место, где хочется остаться</h1>
-        <p>Ароматный кофе, свежая выпечка и спокойная атмосфера для хорошего начала дня.</p>
-        <a class="button" href="#menu">Посмотреть меню</a>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container about-grid">
-        <div class="photo" role="img" aria-label="Иллюстрация чашки кофе"></div>
-        <div class="about-text">
-          <div class="eyebrow">Наша история</div>
-          <h2>Немного тепла в каждом дне</h2>
-          <p>«Тёплый угол» — небольшая уютная кофейня для тех, кто ценит хороший кофе и приятные встречи. Мы готовим напитки из качественных зёрен, каждый день предлагаем свежую выпечку и стараемся, чтобы каждый гость чувствовал себя как дома.</p>
-          <p>Загляните к нам по дороге на работу, во время прогулки или просто тогда, когда захочется сделать паузу.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="menu" id="menu">
-      <div class="container">
-        <div class="section-heading">
-          <span>Попробуйте</span>
-          <h2>Наше меню</h2>
-          <p>Несколько любимых позиций, с которых можно начать знакомство с нашей кофейней.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="emoji">☕</div>
-            <h3>Капучино</h3>
-            <p>Эспрессо с нежной молочной пеной.</p>
-            <div class="price">от 180 ₽</div>
-          </article>
-          <article class="card">
-            <div class="emoji">🥐</div>
-            <h3>Свежий круассан</h3>
-            <p>Хрустящая выпечка с мягкой серединой.</p>
-            <div class="price">от 150 ₽</div>
-          </article>
-          <article class="card">
-            <div class="emoji">🍰</div>
-            <h3>Чизкейк</h3>
-            <p>Нежный десерт к любимому напитку.</p>
-            <div class="price">от 220 ₽</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="advantages">
-      <div class="container">
-        <div class="section-heading">
-          <span>Наш подход</span>
-          <h2>Почему гости выбирают нас</h2>
-        </div>
-        <div class="feature-row">
-          <div class="feature"><span>🌿</span><strong>Качественные продукты</strong><div>Внимательно выбираем кофе и ингредиенты.</div></div>
-          <div class="feature"><span>🪴</span><strong>Уютная атмосфера</strong><div>Место, где можно отдохнуть и пообщаться.</div></div>
-          <div class="feature"><span>😊</span><strong>Забота о гостях</strong><div>Доброжелательный сервис каждый день.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contacts">
-      <div class="container">
-        <div class="section-heading">
-          <span>Будем рады видеть вас</span>
-          <h2>Заходите на чашечку кофе</h2>
-          <p>Ниже указаны демонстрационные контактные данные — их можно заменить на настоящие.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Контакты</h3>
-            <p>📍 Адрес: ваш город, ваша улица, 10</p>
-            <p>🕘 Ежедневно: 08:00–21:00</p>
-            <p>📞 Телефон: +7 (900) 000-00-00</p>
-          </div>
-          <div class="contact-card">
-            <h3>До встречи!</h3>
-            <p>Приходите за любимым напитком или знакомьтесь с нашим меню прямо на сайте.</p>
-            <a class="button" href="tel:+79000000000">Позвонить нам</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 «Тёплый угол». Учебный проект — сайт кофейни.</footer>
-</body>
-</html>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol></svg>
+<div class="mast" id="top">
+<header class="wrap row"><a class="brand" href="#top"><img src="sign.webp" alt="">OSNOVA</a>
+<nav class="links" id="menu"><a href="#about">О студии</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#calc">Стоимость</a><a href="#contacts">Контакты</a></nav>
+<button class="btn outline" data-talk>Обсудить проект <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></button><button id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button></header>
+<div class="hero wrap"><div class="art"><img src="ring.webp" alt="" fetchpriority="high"></div>
+<div class="copy"><div class="label">Веб-студия OSNOVA</div>
+<h1>Создаём сайты,<br>которые работают<br><em>на ваш бизнес</em></h1>
+<p>От компактной визитки до каталога с фильтрами. Продумываем дизайн, пишем тексты и помогаем запустить сайт.</p>
+<div class="inline"><button class="btn" data-talk>Обсудить проект <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></button><a class="btn outline" href="#works">Смотреть работы <svg aria-hidden="true" class="icon down"><use href="#arr"/></svg></a></div></div></div>
+<div class="wrap row rail"><a href="#calc"><svg aria-hidden="true" class="icon down"><use href="#arr"/></svg> Рассчитать стоимость</a><div class="links"><a data-chat="tg">Telegram <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a><a data-chat="wa">WhatsApp <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a></div></div></div>
+<main>
+<section id="about"><div class="wrap split intro"><div><div class="label">О студии</div><h2>OSNOVA</h2></div><div><p class="big">Сначала выясняем, зачем человек заходит на ваш сайт. Выбрать дом по площади? Сравнить услуги? Записаться на встречу?</p><p>Под эту задачу выстраиваем страницы, пишем тексты и подбираем визуальный стиль. Проверяем, удобно ли найти цену и связаться с вами с телефона.</p><p>До старта согласуем состав работ и стоимость. Ведём проект от первой схемы до публикации и объясняем, как управлять готовым сайтом.</p></div></div></section>
+<section class="ink" id="works"><div class="wrap"><div class="label">Портфолио</div><h2>Наши работы</h2><div id="projects"></div></div></section>
+<section id="services"><div class="wrap"><div class="label">Услуги и цены</div><div class="row lead"><h2>Какой сайт вам нужен?</h2><p>Первая консультация и оценка бесплатны. Итоговая стоимость зависит от объёма, дизайна и функций. Домен, хостинг и платные сервисы согласуем отдельно.</p></div><div id="rates" class="rates"></div></div></section>
+<section id="calc" class="ink"><div class="wrap"><div class="label">Калькулятор</div><h2>Оцените бюджет</h2><p class="hint">Выберите формат и функции. Можно отправить расчёт Эмилю сразу или уточнить детали в анкете.</p>
+<div class="calculator"><div id="controls">
+<label>Направление бизнеса<input id="industry" maxlength="80" placeholder="Например, ремонт квартир"></label>
+<label>Тип сайта<select id="type"></select></label>
+<div class="pair"><label>Количество страниц<select id="pages"></select></label><label>Оформление<select id="design"><option>Индивидуальное</option><option>С авторской графикой</option></select></label></div>
+<fieldset><legend>Разделы сайта</legend><div class="checks" id="parts"></div></fieldset>
+<fieldset><legend>Функции</legend><div class="checks" id="options"></div></fieldset>
+</div><aside class="panel"><div class="label">Предварительная оценка</div><output id="sum" aria-live="polite"></output><ul id="items"></ul><p>Включены дизайн, адаптация под телефон и помощь с запуском. Точную цену согласуем после обсуждения. Разделы на одной странице выбираются без доплаты.</p><button class="btn" id="start">Уточнить задачу <svg aria-hidden="true" class="icon right"><use href="#arr"/></svg></button><p style="margin-top:20px">Или обсудите расчёт сразу</p><div class="inline"><button class="textlink" data-fast="tg">Telegram <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></button><button class="textlink" data-fast="wa">WhatsApp <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></button></div></aside></div></div></section>
+<section id="process"><div class="wrap"><div class="label">Этапы работы</div><h2>От идеи до запуска</h2><div id="steps" class="steps"></div></div></section>
+<section id="faq" class="ink"><div class="wrap split"><div><div class="label">Частые вопросы</div><h2>До начала проекта</h2></div><div id="questions"></div></div></section>
+<section id="contacts"><div class="wrap"><div class="label">Контакты</div><h2>Обсудим <em>ваш проект?</em></h2><p>Напишите Эмилю, чем вы занимаетесь и какую задачу хотите решить. Если удобнее отвечать по пунктам, <button class="textlink" id="openBrief">заполните бриф</button>.</p>
+<div class="inline"><a class="btn" data-chat="tg">Написать в Telegram <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a><a class="btn outline" data-chat="wa">Написать в WhatsApp <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a></div><a class="textlink" data-chat="channel">Посмотреть Telegram-канал <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a></div></section></main>
+<footer class="wrap bottom row"><a class="brand" href="#top"><img src="sign.webp" alt="">OSNOVA</a><div class="links"><a href="#works">Работы</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a><a href="#top">Наверх ↑</a></div><small>© OSNOVA · 2026</small></footer>
+<dialog id="talk" aria-labelledby="talkTitle">
+<div class="row"><div class="label">Связь с Эмилем</div><button class="dismiss" aria-label="Закрыть">×</button></div>
+<h3 id="talkTitle">Обсудим ваш сайт?</h3>
+<p>Можно сразу открыть чат или добавить пару деталей к сообщению.</p>
+<label>Чем вы занимаетесь?<input id="quickIndustry" maxlength="80" placeholder="Например, строим дома в Оренбурге"></label>
+<label>Что нужно сделать?<textarea id="quickGoal" rows="2" maxlength="160" placeholder="Например, показать проекты и принимать заявки"></textarea></label>
+<div class="inline"><a class="btn" data-short="tg">Telegram <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a><a class="btn outline" data-short="wa">WhatsApp <svg aria-hidden="true" class="icon up"><use href="#arr"/></svg></a></div>
+<p class="fine">При переходе текст передаётся мессенджеру в ссылке. Подтвердите отправку в чате. Не указывайте пароли.</p>
+<button class="textlink" id="toCalc">Сначала рассчитать стоимость <svg aria-hidden="true" class="icon right"><use href="#arr"/></svg></button>
+</dialog>
+<dialog id="viewer" aria-label="Просмотр проекта"><div class="row"><span id="viewTitle"></span><button class="dismiss" aria-label="Закрыть">×</button></div><img id="shot" alt=""></dialog>
+<dialog id="brief" aria-labelledby="heading"><div class="row"><div id="stage" class="label"></div><button id="x" aria-label="Закрыть">×</button></div><progress max="4" value="1"></progress><h3 id="heading"></h3>
+<div id="fields"></div>
+<div id="final" hidden><label>Текст для отправки<textarea readonly id="result" rows="10"></textarea></label><button class="textlink" id="copy">Скопировать задание</button><div class="inline" style="margin-top:20px"><a class="btn" data-send="tg">Отправить в Telegram</a><a class="btn outline" data-send="wa">В WhatsApp</a></div></div>
+<p id="privacy" hidden>Текст короткого задания передаётся мессенджеру в ссылке при переходе. Не включайте пароли или конфиденциальную информацию.</p><p role="status" id="notice"></p>
+<div class="row"><button id="back" class="textlink">Назад</button><button class="btn" id="next">Далее <svg aria-hidden="true" class="icon right"><use href="#arr"/></svg></button></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>
