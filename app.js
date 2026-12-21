@@ -3,6 +3,10 @@
 const contacts={tg:'https://t.me/osnova_emil',wa:'https://wa.me/79538389336',channel:'https://t.me/osnova_web'};
 const hello='Здравствуйте! Хочу обсудить создание сайта для моего бизнеса.';
 const projects=[{
+ name:'FORMA',label:'Мебель на заказ · Демопроект',url:'forma.html',live:true,
+ task:'Как подобрать мебель под размеры комнаты и заранее оценить бюджет?',
+ solution:'В каталоге можно выбрать кухню, гардеробную или гостиную. Отделка и тип мебели из коллекции сразу попадают в калькулятор. Остаётся указать длину, добавить пожелания и скопировать заявку. Цены условные.'
+},{
  name:'APEX',label:'Автомобильный детейлинг · Демопроект',url:'apex.html',live:true,
  task:'Как понять, что нужно машине и во сколько обойдётся уход?',
  solution:'Посетитель сравнивает кузов до и после ухода, выбирает класс автомобиля и собирает набор услуг. Калькулятор показывает стоимость каждой позиции и готовит текст для сообщения. Цены и сравнение — демонстрационные.'
@@ -70,11 +74,12 @@ for(const p of projects){
  article.className='project';media.className='case';split.className='split';link.className='textlink';ext(link,p.url);
  if(p.live){
  media.classList.add('apexCase');
- const anchor=node('a');ext(anchor,p.url);anchor.className='demoLink';anchor.setAttribute('aria-label','Открыть демосайт APEX');
+ if(p.name==='FORMA')media.style.background='linear-gradient(120deg,#383428,#9a7958 55%,#414b38)';
+ const anchor=node('a');ext(anchor,p.url);anchor.className='demoLink';anchor.setAttribute('aria-label','Открыть демосайт '+p.name);
  media.append(anchor);
  for(const [w,h] of [[1440,860],[390,844]]){
  const device=node('div'),frame=node('iframe');device.className=w===390?'device phone':'device';
- frame.title='APEX · '+w;frame.width=w;frame.height=h;frame.loading='lazy';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src=p.url;
+ frame.title=p.name+' · '+w;frame.width=w;frame.height=h;frame.loading='lazy';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src=p.url;
  device.append(frame);anchor.append(device);
  const fit=()=>frame.style.transform='scale('+device.clientWidth/w+')';
  new ResizeObserver(fit).observe(device);
@@ -84,7 +89,7 @@ for(const p of projects){
  for(const [key,name] of [['desktop','Вид на компьютере'],['mobile','Вид на телефоне']]){
  const b=node('button',(p.live&&key==='desktop'?'Открыть предпросмотр':name)+' ↗');b.onclick=()=>{if(p.live){
  const d=$('#demoDialog'),frame=node('iframe');d.classList.toggle('phoneMode',key==='mobile');
- frame.title=$('#demoTitle').textContent='APEX · '+name;frame.src=p.url;
+ frame.title=$('#demoTitle').textContent=p.name+' · '+name;frame.src=p.url;
  d.append(frame);d.onclose=()=>frame.remove();d.showModal();return}
  $('#shot').src=p[key];$('#shot').alt=p.name+' · '+name;$('#viewTitle').textContent=p.name+' · '+name;$('#viewer').showModal()};zoom.append(b)
  }
