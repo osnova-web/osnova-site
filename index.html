@@ -4,7 +4,7 @@
 <title>OSNOVA — создание сайтов для бизнеса</title>
 <meta name="description" content="Лендинги, сайты-визитки и каталоги для бизнеса. Посмотрите работу OSNOVA, оцените бюджет и обсудите свой проект с Эмилем в Telegram или WhatsApp.">
 <meta name="theme-color" content="#0b0b0c"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta property="og:type" content="website"><meta property="og:title" content="OSNOVA — сайты для бизнеса"><meta property="og:description" content="Посмотрите портфолио и узнайте примерную стоимость проекта."><meta property="og:image" content="cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="sign.webp">
 <style>
@@ -49,6 +49,15 @@ dialog::backdrop{backdrop-filter:blur(8px)}.checks label:has(input:checked){colo
 @media(max-width:760px){.hero{padding-top:38px}.hero .art{width:min(69%,300px);margin:26px auto}.brand img{width:34px}.panel{position:static}.calculator .checks{grid-template-columns:repeat(2,minmax(0,1fr))}.checks label{min-height:48px;line-height:1.3}.hero .label{margin-bottom:17px}.hero .copy p{max-width:480px}.zoom{gap:4px 16px}.zoom button{font-size:13px}.rail{gap:8px}.btn{min-height:48px}.panel .inline{gap:20px}.panel .textlink{min-height:44px}}
 @media(max-width:400px){.calculator .checks{grid-template-columns:1fr}.hero .btn{font-size:12px;gap:5px}.hero .btn svg{display:none}.zoom{gap:3px 12px}.zoom button{font-size:12px}.rail .links{gap:9px}.rail,.rail .links{font-size:11px}h2{font-size:32px}.panel .btn{width:100%}}
 @media(max-width:359px){.hero .inline{display:grid}.rail .icon{display:none}.rail{flex-wrap:wrap}.hero .btn{font-size:14px}.zoom{display:grid}.rates summary strong{font-size:18px}}
+.apexCase{background:radial-gradient(ellipse at 75% 30%,#772a21,#281614 54%,#121214);padding:5% 13% 5% 6%}
+.device{overflow:hidden;background:#030303;box-shadow:0 20px 50px #0008;border:5px solid #222;border-radius:12px;aspect-ratio:1440/860;position:relative}
+.device.phone{position:absolute;width:18%;right:5%;bottom:6%;aspect-ratio:390/844;border-radius:22px}
+.device iframe{border:0;transform-origin:top left;pointer-events:none;position:absolute;top:0;left:0;max-width:none}
+.demoLink{display:block;color:white}.demoLink:hover .device{border-color:#464343}
+#demoDialog{padding:12px;width:min(94vw,1320px);max-width:96vw}
+#demoDialog.phoneMode{width:min(96vw,414px)}
+#demoDialog iframe{width:100%;height:76svh;border:0;display:block;background:black}
+@media(max-width:760px){.apexCase{padding:8% 15% 8% 4%}.device{border-width:2px;border-radius:6px}.device.phone{width:22%;right:3%;border-radius:10px}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol></svg>
@@ -89,6 +98,7 @@ dialog::backdrop{backdrop-filter:blur(8px)}.checks label:has(input:checked){colo
 <p class="fine">При переходе текст передаётся мессенджеру в ссылке. Подтвердите отправку в чате. Не указывайте пароли.</p>
 <button class="textlink" id="toCalc">Сначала рассчитать стоимость <svg aria-hidden="true" class="icon right"><use href="#arr"/></svg></button>
 </dialog>
+<dialog id="demoDialog" aria-labelledby="demoTitle"><div class="row"><span id="demoTitle">APEX</span><button class="dismiss" aria-label="Закрыть">×</button></div></dialog>
 <dialog id="viewer" aria-label="Просмотр проекта"><div class="row"><span id="viewTitle"></span><button class="dismiss" aria-label="Закрыть">×</button></div><img id="shot" alt=""></dialog>
 <dialog id="brief" aria-labelledby="heading"><div class="row"><div id="stage" class="label"></div><button id="x" aria-label="Закрыть">×</button></div><progress max="4" value="1"></progress><h3 id="heading"></h3>
 <div id="fields"></div>
@@ -96,5 +106,5 @@ dialog::backdrop{backdrop-filter:blur(8px)}.checks label:has(input:checked){colo
 <p id="privacy" hidden>Текст короткого задания передаётся мессенджеру в ссылке при переходе. Не включайте пароли или конфиденциальную информацию.</p><p role="status" id="notice"></p>
 <div class="row"><button id="back" class="textlink">Назад</button><button class="btn" id="next">Далее <svg aria-hidden="true" class="icon right"><use href="#arr"/></svg></button></div>
 </dialog>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body></html>

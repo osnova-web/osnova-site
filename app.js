@@ -3,6 +3,10 @@
 const contacts={tg:'https://t.me/osnova_emil',wa:'https://wa.me/79538389336',channel:'https://t.me/osnova_web'};
 const hello='Здравствуйте! Хочу обсудить создание сайта для моего бизнеса.';
 const projects=[{
+ name:'APEX',label:'Автомобильный детейлинг · Демопроект',url:'apex.html',live:true,
+ task:'Как понять, что нужно машине и во сколько обойдётся уход?',
+ solution:'Посетитель сравнивает кузов до и после ухода, выбирает класс автомобиля и собирает набор услуг. Калькулятор показывает стоимость каждой позиции и готовит текст для сообщения. Цены и сравнение — демонстрационные.'
+},{
  name:'MONOLIT',label:'Строительство домов · Демопроект',url:'https://osnova-web.github.io/monolit/',
  desktop:'MONOLIT-desktop.jpg',mobile:'MONOLIT-mobile.jpg',
  task:'Задача — помочь будущему владельцу дома сравнить проекты и оценить бюджет до консультации.',
@@ -64,10 +68,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu').classLis
 for(const p of projects){
  const article=node('article'),media=node('div'),split=node('div'),title=node('div'),copy=node('div'),link=node('a','Посмотреть сайт ↗')
  article.className='project';media.className='case';split.className='split';link.className='textlink';ext(link,p.url);
- for(const key of ['desktop','mobile']){const img=node('img');img.className=key;img.src=p[key];img.alt=p.name+(key==='desktop'?' на компьютере':' на смартфоне');media.append(img)}
+ if(p.live){
+ media.classList.add('apexCase');
+ const anchor=node('a');ext(anchor,p.url);anchor.className='demoLink';anchor.setAttribute('aria-label','Открыть демосайт APEX');
+ media.append(anchor);
+ for(const [w,h] of [[1440,860],[390,844]]){
+ const device=node('div'),frame=node('iframe');device.className=w===390?'device phone':'device';
+ frame.title='APEX · '+w;frame.width=w;frame.height=h;frame.loading='lazy';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src=p.url;
+ device.append(frame);anchor.append(device);
+ const fit=()=>frame.style.transform='scale('+device.clientWidth/w+')';
+ new ResizeObserver(fit).observe(device);
+ }
+ }else for(const key of ['desktop','mobile']){const img=node('img');img.className=key;img.src=p[key];img.alt=p.name+(key==='desktop'?' на компьютере':' на смартфоне');media.append(img)}
  title.append(node('h3',p.name),node('p',p.label));copy.append(node('p',p.task),node('p',p.solution),link);split.append(title,copy);const zoom=node('div');zoom.className='zoom'
  for(const [key,name] of [['desktop','Вид на компьютере'],['mobile','Вид на телефоне']]){
- const b=node('button',name+' ↗');b.onclick=()=>{$('#shot').src=p[key];$('#shot').alt=p.name+' · '+name;$('#viewTitle').textContent=p.name+' · '+name;$('#viewer').showModal()};zoom.append(b)
+ const b=node('button',(p.live&&key==='desktop'?'Открыть предпросмотр':name)+' ↗');b.onclick=()=>{if(p.live){
+ const d=$('#demoDialog'),frame=node('iframe');d.classList.toggle('phoneMode',key==='mobile');
+ frame.title=$('#demoTitle').textContent='APEX · '+name;frame.src=p.url;
+ d.append(frame);d.onclose=()=>frame.remove();d.showModal();return}
+ $('#shot').src=p[key];$('#shot').alt=p.name+' · '+name;$('#viewTitle').textContent=p.name+' · '+name;$('#viewer').showModal()};zoom.append(b)
  }
  article.append(media,zoom,split);$('#projects').append(article)
 }
