@@ -3,6 +3,10 @@
 const contacts={tg:'https://t.me/osnova_emil',wa:'https://wa.me/79538389336',channel:'https://t.me/osnova_web'};
 const hello='Здравствуйте! Хочу обсудить создание сайта для моего бизнеса.';
 const projects=[{
+ name:'СЛОЙ',label:'Дизайн и ремонт квартир · Демопроект',url:'sloy.html',live:true,
+ task:'Сколько стоит отделка одной комнаты и как меняется бюджет, если добавить дизайн-проект?',
+ solution:'На интерактивной схеме можно выбрать помещение, рассмотреть интерьер и перейти к смете. Калькулятор учитывает площадь каждой комнаты и вид работ, а затем собирает заявку с подробным расчётом. Цены условные.'
+},{
  name:'FORMA',label:'Мебель на заказ · Демопроект',url:'forma.html',live:true,
  task:'Как подобрать мебель под размеры комнаты и заранее оценить бюджет?',
  solution:'В каталоге можно выбрать кухню, гардеробную или гостиную. Отделка и тип мебели из коллекции сразу попадают в калькулятор. Остаётся указать длину, добавить пожелания и скопировать заявку. Цены условные.'
@@ -73,7 +77,7 @@ for(const p of projects){
  const article=node('article'),media=node('div'),split=node('div'),title=node('div'),copy=node('div'),link=node('a','Посмотреть сайт ↗')
  article.className='project';media.className='case';split.className='split';link.className='textlink';ext(link,p.url);
  if(p.live){
- media.classList.add('apexCase');
+ media.classList.add('apexCase');if(p.name==='СЛОЙ')media.style.background='linear-gradient(115deg,#231f1c,#844026)';
  if(p.name==='FORMA')media.style.background='linear-gradient(120deg,#383428,#9a7958 55%,#414b38)';
  const anchor=node('a');ext(anchor,p.url);anchor.className='demoLink';anchor.setAttribute('aria-label','Открыть демосайт '+p.name);
  media.append(anchor);
